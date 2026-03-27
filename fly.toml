@@ -1,0 +1,28 @@
+# fly.toml app configuration file generated for word-race on 2026-03-27T15:26:10Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'word-race'
+primary_region = 'lhr'
+
+[build]
+ 
+[http_service]
+  internal_port       = 8080
+  force_https         = true
+  auto_stop_machines  = true
+  auto_start_machines = true
+  min_machines_running = 0
+ 
+  # Route all connections from the same client to the same instance.
+  # This prevents player 1 and player 2 landing on different VMs.
+  [http_service.concurrency]
+    type       = "connections"
+    hard_limit = 25
+    soft_limit = 20
+ 
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
